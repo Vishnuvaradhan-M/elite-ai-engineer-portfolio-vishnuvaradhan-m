@@ -1,78 +1,92 @@
 export const PROFILE = {
   name: "Vishnuvaradhan M",
-  role: "AI Engineer & Data Scientist",
-  email: "vishnuvaradhan.m.eng@gmail.com",
-  phone: "+91 94447 34812",
-  location: "Chennai, India",
-  summary: "Driven AI Engineer and Data Scientist with a passion for building high-performance, research-oriented AI solutions. Specialized in Deep Learning, Computer Vision, and scalable Backend systems. Committed to translating complex academic research into production-ready software.",
+  role: "Data Science & AI Engineer",
+  email: "vishnuvaradhan700@gmail.com",
+  phone: "+91 8667661977",
+  location: "Coimbatore, India",
+  summary: "Data Science and AI Engineer with hands-on experience building production-ready backend and AI systems at HELYXON Healthcare Solutions. Strong in Python, ML, DL, RAG pipelines, Computer Vision, FastAPI, MongoDB, and LLM-driven retrieval systems with focus on reliability, performance, and real-world deployment.",
   socials: {
     github: "https://github.com/Vishnuvaradhan-M",
-    linkedin: "https://linkedin.com/in/vishnuvaradhan-m",
+    linkedin: "https://www.linkedin.com/in/vishnuvaradhan-m-241986301/",
   },
   experience: [
     {
-      company: "Helyxon",
-      role: "AI/ML Engineering Intern",
-      period: "2023 - 2024",
-      description: "Worked on physiological signal processing and computer vision for medical diagnostics.",
+      company: "HELYXON Healthcare Solutions (Remote)",
+      role: "Data Science Intern",
+      period: "Sep 2025 – Present",
+      description: "Contributing to the development of internal AI-driven platforms with a focus on document-grounded question answering using Retrieval-Augmented Generation (RAG).",
       outcomes: [
-        "Optimized CNN-based cardiac monitoring models, improving inference speed by 30%.",
-        "Developed custom image processing pipelines for diagnostic scan analysis.",
-        "Integrated AI models into a real-time monitoring dashboard using Python and Flask."
+        "Designed and implemented backend modules using FastAPI and MongoDB, including ticket creation workflows and round-robin agent assignment with atomic updates.",
+        "Built production-ready REST APIs for email template and campaign management with secure JWT-based authentication.",
+        "Worked on structured API response handling, Postman testing, and system reliability improvements."
       ]
     }
   ],
   projects: [
     {
-      title: "Real-time Defect Detection",
-      problem: "Identifying manufacturing defects in high-speed assembly lines is prone to human error.",
-      approach: "Built a custom YOLOv8-based detection system with TensorRT optimization for edge deployment.",
-      stack: ["Python", "PyTorch", "OpenCV", "TensorRT"],
-      impact: "Achieved 98.2% mAP with <15ms latency per frame.",
-      github: "#"
+      title: "HR & Career Growth Copilot",
+      problem: "Semantic retrieval of HR and policy documents.",
+      approach: "Designed a RAG pipeline using FAISS + SentenceTransformers. Integrated local Ollama LLM for offline inference. Built role-aware responses.",
+      stack: ["RAG", "FAISS", "SentenceTransformers", "Ollama LLM", "FastAPI", "MongoDB"],
+      impact: "Role-aware responses and personalized recommendations.",
+      github: "https://github.com/Vishnuvaradhan-M"
     },
     {
-      title: "Bio-Signal Analysis Suite",
-      problem: "Extracting meaningful patterns from noisy ECG/EEG sensor data.",
-      approach: "Implemented Wavelet Transform for denoising and LSTM networks for sequence classification.",
-      stack: ["SciPy", "TensorFlow", "Matplotlib", "NumPy"],
-      impact: "Reduced false-positive alerts by 40% compared to baseline threshold methods.",
-      github: "#"
+      title: "Few-Shot Text Classification",
+      problem: "Benchmark low-resource NLP fine-tuning.",
+      approach: "Compared LoRA, Prompt Tuning, and Hybrid PEFT on BERT/RoBERTa across AGNews/SST-2/TREC (8-64 shots).",
+      stack: ["Python", "PEFT", "BERT", "RoBERTa", "LoRA", "Prompt Tuning"],
+      impact: "Analyzed accuracy vs efficiency trade-offs for low-resource environments.",
+      github: "https://github.com/Vishnuvaradhan-M"
     },
     {
-      title: "Semantic Image Search Engine",
-      problem: "Traditional keyword-based search fails for complex visual queries.",
-      approach: "Utilized CLIP embeddings and FAISS vector database for sub-second similarity retrieval.",
-      stack: ["PyTorch", "FAISS", "Docker", "FastAPI"],
-      impact: "Scalable to 1M+ images with top-5 recall of 92%.",
-      github: "#"
+      title: "Dual-Path YOLO Pedestrian Tracking",
+      problem: "Reduce ID-switch errors in real-time tracking.",
+      approach: "YOLOv8 + ByteTrack + DeepSORT with Dual Tracker Fusion Gate. Annotated 8,082-frame dataset.",
+      stack: ["YOLOv8", "ByteTrack", "DeepSORT", "OpenCV", "Python", "Scikit-Learn"],
+      impact: "Dynamic tracker selection via hybrid features for improved reliability.",
+      github: "https://github.com/Vishnuvaradhan-M"
     },
     {
-      title: "Distributed Pipeline Orchestrator",
-      problem: "Difficulty in managing large-scale data preprocessing for LLM training.",
-      approach: "Developed a custom task scheduler with Redis for distributed lock management.",
-      stack: ["Go", "Redis", "gRPC", "PostgreSQL"],
-      impact: "Reduced data preparation time by 60% through parallel stream processing.",
-      github: "#"
+      title: "Telecom Churn Framework",
+      problem: "Predict churn and optimize CLV on sequential data.",
+      approach: "CNN-BiLSTM on 90-day sequences (65K users). NSGA-II for cost-retention trade-off.",
+      stack: ["Python", "TensorFlow", "Scikit-Learn", "NSGA-II", "Pandas"],
+      impact: "Achieved AUC ≈ 0.9998 with multi-objective optimization.",
+      github: "https://github.com/Vishnuvaradhan-M"
+    },
+    {
+      title: "Cricket Data Analysis",
+      problem: "Strategic insights on performance factors for Champions Trophy.",
+      approach: "Statistical analysis and visualization of spin vs pace across phases/venues.",
+      stack: ["NumPy", "Pandas", "Matplotlib", "Seaborn"],
+      impact: "Identified data-backed match strategies for specific ground conditions.",
+      github: "https://github.com/Vishnuvaradhan-M"
     }
   ],
   skills: {
-    "ML/DL": ["PyTorch", "TensorFlow", "Keras", "Scikit-Learn", "OpenCV", "YOLO", "LLMs"],
-    "Backend/Data": ["Python", "Go", "FastAPI", "PostgreSQL", "Redis", "Docker", "Kubernetes"],
-    "Tools": ["Git", "Linux", "MLflow", "WandB", "AWS", "Jupyter"]
+    "Core Skills": ["Python", "Machine Learning", "Deep Learning", "NLP", "Embeddings", "RAG", "Computer Vision"],
+    "Frameworks & Tools": ["FastAPI", "MongoDB", "TensorFlow", "Scikit-Learn", "YOLOv8", "ByteTrack", "DeepSORT"],
+    "Data & Analytics": ["SQL", "Pandas", "NumPy", "Power BI"]
   },
   education: [
     {
       school: "Amrita Vishwa Vidyapeetham",
-      degree: "B.Tech in Computer Science & Engineering (AI)",
-      period: "2021 - 2025",
-      location: "Coimbatore, India"
+      degree: "Integrated M.Sc Data Science",
+      period: "Sep 2022 – Present (CGPA: 8.46/10)",
+      location: "Coimbatore"
     },
     {
-      school: "S.B.O.A School & Junior College",
-      degree: "Higher Secondary Education",
-      period: "2019 - 2021",
-      location: "Chennai, India"
+      school: "SSM Matriculation School",
+      degree: "Higher Secondary (Computer Science)",
+      period: "Jun 2021 – Mar 2022 (93.2%)",
+      location: ""
+    },
+    {
+      school: "SSVM Secondary School",
+      degree: "Secondary Education",
+      period: "Jun 2019 – Jun 2020 (79.8%)",
+      location: ""
     }
   ]
 };

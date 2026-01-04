@@ -3,7 +3,11 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { PROFILE } from '@/data/profile';
 import { ArrowRight, FileText } from 'lucide-react';
+import { generateResumePDF } from '@/lib/resume-generator';
 export function Hero() {
+  const handleDownload = () => {
+    generateResumePDF();
+  };
   return (
     <div className="min-h-screen flex flex-col justify-center pt-16">
       <motion.div
@@ -16,10 +20,13 @@ export function Hero() {
           {PROFILE.name}.
         </h1>
         <h2 className="text-4xl md:text-6xl font-bold text-muted-foreground mb-6 leading-tight">
-          I build intelligent systems.
+          Data Science & AI Engineer.
         </h2>
-        <p className="text-lg md:text-xl text-muted-foreground max-w-xl mb-10 leading-relaxed">
-          I'm an <span className="text-foreground font-semibold">{PROFILE.role}</span> based in {PROFILE.location}, specializing in research-driven AI and scalable data engineering.
+        <h3 className="text-2xl md:text-4xl font-bold text-muted-foreground/60 mb-8">
+          I build production-ready AI systems and data pipelines.
+        </h3>
+        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed">
+          I am a Data Science and AI Engineer based in <span className="text-foreground font-semibold">Coimbatore, India</span>, with hands-on experience building real-world backend and AI systems. My work spans machine learning, deep learning, Retrieval-Augmented Generation (RAG), computer vision, and scalable API development using FastAPI and MongoDB.
         </p>
         <div className="flex flex-wrap gap-4">
           <Button asChild size="lg" className="h-12 px-8">
@@ -27,8 +34,8 @@ export function Hero() {
               View Projects <ArrowRight className="ml-2 h-4 w-4" />
             </a>
           </Button>
-          <Button variant="outline" size="lg" className="h-12 px-8">
-            <FileText className="mr-2 h-4 w-4" /> Resume
+          <Button variant="outline" size="lg" className="h-12 px-8" onClick={handleDownload}>
+            <FileText className="mr-2 h-4 w-4" /> Download Resume
           </Button>
         </div>
       </motion.div>
