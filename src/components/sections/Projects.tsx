@@ -14,27 +14,27 @@ export function Projects() {
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary/0 via-primary/40 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
             <CardHeader className="pb-4">
               <div className="flex justify-between items-start mb-2">
-                <CardTitle className="text-xl font-bold group-hover:text-primary transition-colors leading-tight">
+                <CardTitle className="text-lg font-bold group-hover:text-primary transition-colors leading-tight">
                   {project.title}
                 </CardTitle>
                 <div className="flex gap-4">
                   {project.github && (
-                    <a 
-                      href={project.github} 
-                      target="_blank" 
-                      rel="noreferrer" 
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
                       className="text-muted-foreground hover:text-primary transition-colors"
                       aria-label="View Source on GitHub"
                     >
                       <Github className="h-5 w-5" />
                     </a>
                   )}
-                  {/* @ts-ignore - project may have demo link in future extensions */}
+                  {/* @ts-expect-error - project may have demo link in future extensions */}
                   {project.demo && (
-                    <a 
-                      href={project.demo} 
-                      target="_blank" 
-                      rel="noreferrer" 
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noreferrer"
                       className="text-muted-foreground hover:text-primary transition-colors"
                       aria-label="View Live Demo"
                     >
@@ -46,20 +46,20 @@ export function Projects() {
             </CardHeader>
             <CardContent className="flex-1 space-y-5">
               <div className="space-y-1">
-                <span className="text-[10px] font-mono uppercase text-primary font-bold tracking-widest opacity-80">Problem</span>
+                <span className="text-xs font-mono uppercase text-primary font-bold tracking-widest opacity-80">Problem</span>
                 <p className="text-sm text-muted-foreground leading-relaxed">{project.problem}</p>
               </div>
               <div className="space-y-1">
-                <span className="text-[10px] font-mono uppercase text-primary font-bold tracking-widest opacity-80">Approach</span>
+                <span className="text-xs font-mono uppercase text-primary font-bold tracking-widest opacity-80">Approach</span>
                 <p className="text-sm text-muted-foreground leading-relaxed">{project.approach}</p>
               </div>
               <div className="space-y-1">
-                <span className="text-[10px] font-mono uppercase text-primary font-bold tracking-widest opacity-80">Impact</span>
+                <span className="text-xs font-mono uppercase text-primary font-bold tracking-widest opacity-80">Impact</span>
                 <p className="text-sm text-foreground/90 font-medium leading-relaxed">{project.impact}</p>
               </div>
               <div className="flex flex-wrap gap-2 pt-4 mt-auto">
                 {project.stack.map(tech => (
-                  <span key={tech} className="text-[10px] font-mono px-2 py-1 rounded bg-navy-800/80 text-muted-foreground border border-border/20 group-hover:border-primary/20 transition-colors">
+                  <span key={tech} className="text-xs font-mono px-2 py-1 leading-none rounded bg-navy-800/80 text-muted-foreground border border-border/20 group-hover:border-primary/20 transition-colors">
                     {tech}
                   </span>
                 ))}

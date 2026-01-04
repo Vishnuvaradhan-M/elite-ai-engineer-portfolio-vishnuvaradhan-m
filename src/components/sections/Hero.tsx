@@ -21,31 +21,31 @@ export function Hero() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="z-10"
       >
-        <p className="text-primary font-mono mb-4 text-sm md:text-base tracking-widest">Hi, my name is</p>
-        <h1 className="text-4xl sm:text-6xl md:text-8xl font-bold text-foreground mb-4 tracking-tight">
+        <p className="text-primary font-mono mb-4 text-sm md:text-base font-medium tracking-wider">Hi, my name is</p>
+        <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold text-foreground mb-4 tracking-tight leading-tight">
           {PROFILE.name}.
         </h1>
-        <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold text-muted-foreground/80 mb-6 leading-[1.1]">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-muted-foreground/80 mb-6 leading-tight opacity-80">
           Data Science & AI Engineer.
         </h2>
-        <h3 className="text-xl md:text-3xl font-bold text-muted-foreground/40 mb-10 max-w-3xl">
+        <h3 className="text-lg md:text-xl font-semibold text-muted-foreground/70 mb-10 max-w-3xl leading-snug">
           Transforming complex data into production-ready intelligence.
         </h3>
-        <p className="text-base md:text-xl text-muted-foreground max-w-2xl mb-12 leading-relaxed">
-          Based in <span className="text-foreground font-semibold">Coimbatore, India</span>, I specialize in building 
-          RAG pipelines, Computer Vision systems, and robust backend architectures with 
+        <p className="text-base md:text-lg text-muted-foreground max-w-2xl mb-12 leading-relaxed">
+          Based in <span className="text-foreground font-semibold">Coimbatore, India</span>, I specialize in building
+          RAG pipelines, Computer Vision systems, and robust backend architectures with
           <span className="text-primary/90 font-mono text-sm ml-1">FastAPI & MongoDB</span>.
         </p>
         <div className="flex flex-wrap gap-5">
-          <Button asChild size="lg" className="h-14 px-8 text-base font-semibold shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all">
+          <Button asChild size="lg" className="h-14 px-8 text-base md:text-lg font-semibold shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all">
             <a href="#projects">
               Explore My Work <ArrowRight className="ml-2 h-5 w-5" />
             </a>
           </Button>
-          <Button 
-            variant="outline" 
-            size="lg" 
-            className="h-14 px-8 text-base font-semibold border-border/60 hover:bg-navy-900 transition-colors" 
+          <Button
+            variant="outline"
+            size="lg"
+            className="h-14 px-8 text-base md:text-lg font-semibold border-border/60 hover:bg-navy-900 transition-colors"
             onClick={handleDownload}
           >
             <FileText className="mr-2 h-5 w-5" /> Download Resume

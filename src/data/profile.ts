@@ -29,7 +29,8 @@ export const PROFILE = {
       approach: "Designed a RAG pipeline using FAISS + SentenceTransformers. Integrated local Ollama LLM for offline inference. Built role-aware responses.",
       stack: ["RAG", "FAISS", "SentenceTransformers", "Ollama LLM", "FastAPI", "MongoDB"],
       impact: "Role-aware responses and personalized recommendations.",
-      github: "https://github.com/Vishnuvaradhan-M"
+      github: "https://github.com/Vishnuvaradhan-M",
+      demo: ""
     },
     {
       title: "Few-Shot Text Classification",
@@ -37,7 +38,8 @@ export const PROFILE = {
       approach: "Compared LoRA, Prompt Tuning, and Hybrid PEFT on BERT/RoBERTa across AGNews/SST-2/TREC (8-64 shots).",
       stack: ["Python", "PEFT", "BERT", "RoBERTa", "LoRA", "Prompt Tuning"],
       impact: "Analyzed accuracy vs efficiency trade-offs for low-resource environments.",
-      github: "https://github.com/Vishnuvaradhan-M"
+      github: "https://github.com/Vishnuvaradhan-M",
+      demo: ""
     },
     {
       title: "Dual-Path YOLO Pedestrian Tracking",
@@ -45,7 +47,8 @@ export const PROFILE = {
       approach: "YOLOv8 + ByteTrack + DeepSORT with Dual Tracker Fusion Gate. Annotated 8,082-frame dataset.",
       stack: ["YOLOv8", "ByteTrack", "DeepSORT", "OpenCV", "Python", "Scikit-Learn"],
       impact: "Dynamic tracker selection via hybrid features for improved reliability.",
-      github: "https://github.com/Vishnuvaradhan-M"
+      github: "https://github.com/Vishnuvaradhan-M",
+      demo: ""
     },
     {
       title: "Telecom Churn Framework",
@@ -53,7 +56,8 @@ export const PROFILE = {
       approach: "CNN-BiLSTM on 90-day sequences (65K users). NSGA-II for cost-retention trade-off.",
       stack: ["Python", "TensorFlow", "Scikit-Learn", "NSGA-II", "Pandas"],
       impact: "Achieved AUC ≈ 0.9998 with multi-objective optimization.",
-      github: "https://github.com/Vishnuvaradhan-M"
+      github: "https://github.com/Vishnuvaradhan-M",
+      demo: ""
     },
     {
       title: "Cricket Data Analysis",
@@ -61,7 +65,8 @@ export const PROFILE = {
       approach: "Statistical analysis and visualization of spin vs pace across phases/venues.",
       stack: ["NumPy", "Pandas", "Matplotlib", "Seaborn"],
       impact: "Identified data-backed match strategies for specific ground conditions.",
-      github: "https://github.com/Vishnuvaradhan-M"
+      github: "https://github.com/Vishnuvaradhan-M",
+      demo: ""
     }
   ],
   skills: {

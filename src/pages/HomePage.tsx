@@ -14,7 +14,7 @@ export function HomePage() {
     document.documentElement.classList.add('dark');
   }, []);
   return (
-    <div className="min-h-screen bg-navy-950 text-slate-50 selection:bg-primary/30 selection:text-primary-foreground dark">
+    <div className="min-h-screen bg-navy-950 text-slate-50 selection:bg-primary/30 selection:text-primary-foreground dark text-base leading-relaxed">
       <Navbar />
       <main className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10 overflow-x-hidden">
         <div id="hero">
