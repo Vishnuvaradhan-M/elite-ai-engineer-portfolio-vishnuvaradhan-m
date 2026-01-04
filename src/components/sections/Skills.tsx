@@ -10,12 +10,12 @@ export function Skills() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
         {(Object.entries(PROFILE.skills) as [string, string[]][]).map(([category, skills]) => (
           <div key={category} className="space-y-4">
-            <h3 className="text-lg md:text-xl font-mono font-bold leading-tight text-foreground">
+            <h3 className="text-lg font-bold text-foreground font-mono">
               <span className="text-primary mr-2">{'>'}</span>{category}
             </h3>
             <div className="flex flex-wrap gap-2">
               {skills.map(skill => (
-                <Badge key={skill} variant="secondary" className="bg-navy-800 hover:bg-navy-700 text-xs font-medium leading-none text-muted-foreground hover:text-foreground border-transparent">
+                <Badge key={skill} variant="secondary" className="bg-navy-800 hover:bg-navy-700 text-muted-foreground hover:text-foreground border-transparent">
                   {skill}
                 </Badge>
               ))}
