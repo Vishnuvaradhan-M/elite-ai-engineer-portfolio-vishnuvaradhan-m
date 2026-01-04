@@ -29,7 +29,6 @@ export function Projects() {
                       <Github className="h-5 w-5" />
                     </a>
                   )}
-                  {/* @ts-expect-error - project may have demo link in future extensions */}
                   {project.demo && (
                     <a
                       href={project.demo}

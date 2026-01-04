@@ -40,22 +40,28 @@ export const generateResumePDF = () => {
     y += 6;
     doc.setFontSize(10);
     doc.setFont('helvetica', 'normal');
-    const descLines = doc.splitTextToSize(exp.description, 170);
+    const descLines = doc.splitTextToSize(exp.description || '', 170);
     doc.text(descLines, margin, y);
     y += (descLines.length * 5) + 2;
-    exp.outcomes.forEach(outcome => {
-      const outcomeLines = doc.splitTextToSize(`• ${outcome}`, 165);
-      doc.text(outcomeLines, margin + 5, y);
-      y += (outcomeLines.length * 5);
-    });
+    if (exp.outcomes && Array.isArray(exp.outcomes)) {
+      exp.outcomes.forEach(outcome => {
+        const outcomeLines = doc.splitTextToSize(`• ${outcome}`, 165);
+        doc.text(outcomeLines, margin + 5, y);
+        y += (outcomeLines.length * 5);
+      });
+    }
     y += 5;
+    if (y > 270) {
+      doc.addPage();
+      y = margin;
+    }
   });
   // Projects
   doc.setFontSize(12);
   doc.setFont('helvetica', 'bold');
   doc.text('PROJECTS', margin, y);
   y += 8;
-  PROFILE.projects.slice(0, 4).forEach(project => {
+  PROFILE.projects.forEach(project => {
     doc.setFontSize(11);
     doc.setFont('helvetica', 'bold');
     doc.text(project.title, margin, y);
@@ -86,6 +92,10 @@ export const generateResumePDF = () => {
     const skillLines = doc.splitTextToSize(skillList, 130);
     doc.text(skillLines, margin + 40, y);
     y += (skillLines.length * 5) + 2;
+    if (y > 270) {
+      doc.addPage();
+      y = margin;
+    }
   });
   // Education
   y += 5;
@@ -102,6 +112,10 @@ export const generateResumePDF = () => {
     doc.setFont('helvetica', 'normal');
     doc.text(`${edu.degree} | ${edu.period}`, margin, y);
     y += 7;
+    if (y > 270) {
+      doc.addPage();
+      y = margin;
+    }
   });
-  doc.save(`${PROFILE.name.replace(' ', '_')}_Resume.pdf`);
+  doc.save(`${PROFILE.name.replace(/\s+/g, '_')}_Resume.pdf`);
 };

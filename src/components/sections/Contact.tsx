@@ -29,8 +29,12 @@ export function Contact() {
           </div>
         </div>
         <div className="pt-12 text-sm font-mono space-y-2 text-muted-foreground">
-          <p className="hover:text-primary hover:font-semibold transition-all cursor-default">{PROFILE.email}</p>
-          <p className="hover:text-primary hover:font-semibold transition-all cursor-default">{PROFILE.phone}</p>
+          <a href={`mailto:${PROFILE.email}`} className="block hover:text-primary hover:font-semibold transition-all">
+            {PROFILE.email}
+          </a>
+          <a href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`} className="block hover:text-primary hover:font-semibold transition-all">
+            {PROFILE.phone}
+          </a>
         </div>
       </div>
       <footer className="mt-20 pt-8 border-t border-border/20 text-center">

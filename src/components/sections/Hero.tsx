@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link as ScrollLink } from 'react-scroll';
 import { Button } from '@/components/ui/button';
 import { PROFILE } from '@/data/profile';
 import { ArrowRight, FileText } from 'lucide-react';
@@ -37,10 +38,10 @@ export function Hero() {
           <span className="text-primary/90 font-mono text-sm ml-1">FastAPI & MongoDB</span>.
         </p>
         <div className="flex flex-wrap gap-5">
-          <Button asChild size="lg" className="h-14 px-8 text-base md:text-lg font-semibold shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all">
-            <a href="#projects">
+          <Button asChild size="lg" className="h-14 px-8 text-base md:text-lg font-semibold shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all cursor-pointer">
+            <ScrollLink to="projects" smooth={true} duration={500} offset={-80}>
               Explore My Work <ArrowRight className="ml-2 h-5 w-5" />
-            </a>
+            </ScrollLink>
           </Button>
           <Button
             variant="outline"
