@@ -1,38 +1,92 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-scroll';
 import { cn } from '@/lib/utils';
-import { ThemeToggle } from '@/components/ThemeToggle';
+import { Menu, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet';
 const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', href: 'about' },
+  { label: 'Experience', href: 'experience' },
+  { label: 'Projects', href: 'projects' },
+  { label: 'Skills', href: 'skills' },
+  { label: 'Contact', href: 'contact' },
 ];
 export function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+  const NavItems = ({ className, onClick }: { className?: string, onClick?: () => void }) => (
+    <div className={cn("flex", className)}>
+      {NAV_LINKS.map((link) => (
+        <Link
+          key={link.href}
+          to={link.href}
+          smooth={true}
+          duration={500}
+          offset={-80}
+          spy={true}
+          activeClass="text-primary"
+          className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-200 cursor-pointer"
+          onClick={onClick}
+        >
+          {link.label}
+        </Link>
+      ))}
+    </div>
+  );
   return (
-    <nav className="fixed top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/40 transition-all duration-300">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+    <nav className={cn(
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
+      isScrolled 
+        ? "bg-background/80 backdrop-blur-md border-border/40 py-3" 
+        : "bg-transparent border-transparent py-5"
+    )}>
+      <div className="max-w-5xl mx-auto px-6 lg:px-8">
+        <div className="flex items-center justify-between">
           <div className="flex-shrink-0">
-            <a href="#" className="text-xl font-bold text-primary tracking-tighter">
+            <Link 
+              to="hero" 
+              smooth={true} 
+              duration={500} 
+              className="text-2xl font-bold text-primary tracking-tighter cursor-pointer"
+            >
               V<span className="text-foreground">M.</span>
-            </a>
+            </Link>
           </div>
+          {/* Desktop Navigation */}
           <div className="hidden md:block">
-            <div className="ml-10 flex items-center space-x-8">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-200"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
+            <NavItems className="items-center space-x-8" />
           </div>
-          <div className="flex items-center gap-4">
-            <ThemeToggle className="static" />
+          {/* Mobile Navigation */}
+          <div className="md:hidden">
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="text-foreground">
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="bg-navy-950 border-border/20 w-[250px]">
+                <SheetHeader className="text-left mb-8">
+                  <SheetTitle className="text-primary tracking-tighter">Navigation</SheetTitle>
+                </SheetHeader>
+                <NavItems 
+                  className="flex-col space-y-6" 
+                  onClick={() => setIsOpen(false)} 
+                />
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
       </div>

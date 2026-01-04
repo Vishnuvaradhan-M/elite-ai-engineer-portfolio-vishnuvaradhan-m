@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
@@ -9,11 +9,17 @@ import { Education } from '@/components/sections/Education';
 import { Contact } from '@/components/sections/Contact';
 import { Toaster } from '@/components/ui/sonner';
 export function HomePage() {
+  // Enforce dark mode on mount for blueprint compliance
+  useEffect(() => {
+    document.documentElement.classList.add('dark');
+  }, []);
   return (
-    <div className="min-h-screen bg-navy-950 selection:bg-primary/20 selection:text-primary">
+    <div className="min-h-screen bg-navy-950 text-slate-50 selection:bg-primary/30 selection:text-primary-foreground dark">
       <Navbar />
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Hero />
+      <main className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10 overflow-x-hidden">
+        <div id="hero">
+          <Hero />
+        </div>
         <About />
         <Experience />
         <Projects />
@@ -21,7 +27,7 @@ export function HomePage() {
         <Education />
         <Contact />
       </main>
-      <Toaster richColors closeButton />
+      <Toaster richColors closeButton position="bottom-right" />
     </div>
   );
 }

@@ -9,33 +9,46 @@ export function Hero() {
     generateResumePDF();
   };
   return (
-    <div className="min-h-screen flex flex-col justify-center pt-16">
+    <div className="min-h-screen flex flex-col justify-center relative overflow-hidden">
+      {/* Decorative Background Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-4xl -z-10 opacity-20 blur-[120px] pointer-events-none">
+        <div className="absolute top-0 left-0 w-64 h-64 bg-primary rounded-full" />
+        <div className="absolute bottom-0 right-0 w-80 h-80 bg-blue-600 rounded-full" />
+      </div>
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="z-10"
       >
-        <p className="text-primary font-mono mb-4">Hi, my name is</p>
-        <h1 className="text-5xl md:text-7xl font-bold text-foreground mb-4 tracking-tight">
+        <p className="text-primary font-mono mb-4 text-sm md:text-base tracking-widest">Hi, my name is</p>
+        <h1 className="text-4xl sm:text-6xl md:text-8xl font-bold text-foreground mb-4 tracking-tight">
           {PROFILE.name}.
         </h1>
-        <h2 className="text-4xl md:text-6xl font-bold text-muted-foreground mb-6 leading-tight">
+        <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold text-muted-foreground/80 mb-6 leading-[1.1]">
           Data Science & AI Engineer.
         </h2>
-        <h3 className="text-2xl md:text-4xl font-bold text-muted-foreground/60 mb-8">
-          I build production-ready AI systems and data pipelines.
+        <h3 className="text-xl md:text-3xl font-bold text-muted-foreground/40 mb-10 max-w-3xl">
+          Transforming complex data into production-ready intelligence.
         </h3>
-        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed">
-          I am a Data Science and AI Engineer based in <span className="text-foreground font-semibold">Coimbatore, India</span>, with hands-on experience building real-world backend and AI systems. My work spans machine learning, deep learning, Retrieval-Augmented Generation (RAG), computer vision, and scalable API development using FastAPI and MongoDB.
+        <p className="text-base md:text-xl text-muted-foreground max-w-2xl mb-12 leading-relaxed">
+          Based in <span className="text-foreground font-semibold">Coimbatore, India</span>, I specialize in building 
+          RAG pipelines, Computer Vision systems, and robust backend architectures with 
+          <span className="text-primary/90 font-mono text-sm ml-1">FastAPI & MongoDB</span>.
         </p>
-        <div className="flex flex-wrap gap-4">
-          <Button asChild size="lg" className="h-12 px-8">
+        <div className="flex flex-wrap gap-5">
+          <Button asChild size="lg" className="h-14 px-8 text-base font-semibold shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all">
             <a href="#projects">
-              View Projects <ArrowRight className="ml-2 h-4 w-4" />
+              Explore My Work <ArrowRight className="ml-2 h-5 w-5" />
             </a>
           </Button>
-          <Button variant="outline" size="lg" className="h-12 px-8" onClick={handleDownload}>
-            <FileText className="mr-2 h-4 w-4" /> Download Resume
+          <Button 
+            variant="outline" 
+            size="lg" 
+            className="h-14 px-8 text-base font-semibold border-border/60 hover:bg-navy-900 transition-colors" 
+            onClick={handleDownload}
+          >
+            <FileText className="mr-2 h-5 w-5" /> Download Resume
           </Button>
         </div>
       </motion.div>
