@@ -1,7 +1,8 @@
 import { jsPDF } from 'jspdf';
 import { PROFILE } from '@/data/profile';
 export const generateResumePDF = () => {
-  const doc = new jsPDF();
+  try {
+    const doc = new jsPDF();
   const margin = 20;
   const pageWidth = 210;
   const contentWidth = pageWidth - (margin * 2);
@@ -54,10 +55,11 @@ export const generateResumePDF = () => {
     checkPageBreak(35);
     doc.setFontSize(10);
     doc.setFont('helvetica', 'bold');
+    const roleWidth = doc.getTextWidth(exp.role);
     doc.text(exp.role, margin, y);
     doc.setFont('helvetica', 'normal');
     const companyText = ` @ ${exp.company}`;
-    doc.text(companyText, margin + doc.getTextWidth(exp.role), y);
+    doc.text(companyText, margin + roleWidth, y);
     doc.setFont('helvetica', 'italic');
     doc.text(exp.period, pageWidth - margin, y, { align: 'right' });
     y += 6;
@@ -139,5 +141,17 @@ export const generateResumePDF = () => {
     doc.text(`${edu.degree} ${edu.location ? `| ${edu.location}` : ''}`, margin, y);
     y += 10;
   });
-  doc.save(`${PROFILE.name.replace(/\s+/g, '_')}_Resume.pdf`);
+
+  const pdfBlob = doc.output('blob');
+  const url = URL.createObjectURL(pdfBlob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${PROFILE.name.replace(/\s+/g, '_')}_Resume.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+} catch (error) {
+  console.error('PDF generation error:', error);
+}
 };
