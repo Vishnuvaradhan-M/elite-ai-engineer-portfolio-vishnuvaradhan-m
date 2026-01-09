@@ -14,6 +14,7 @@ export const generateResumePDF = () => {
     }
     return false;
   };
+  const LINE_HEIGHT = 5;
   // Header
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(26);
@@ -42,7 +43,7 @@ export const generateResumePDF = () => {
   doc.setFontSize(10);
   const summaryLines = doc.splitTextToSize(PROFILE.summary, contentWidth);
   doc.text(summaryLines, margin, y);
-  y += (summaryLines.length * 5) + 10;
+  y += (summaryLines.length * LINE_HEIGHT) + 10;
   // Experience
   checkPageBreak(30);
   doc.setFontSize(11);
@@ -65,13 +66,13 @@ export const generateResumePDF = () => {
     doc.setTextColor(71, 85, 105);
     const descLines = doc.splitTextToSize(exp.description, contentWidth);
     doc.text(descLines, margin, y);
-    y += (descLines.length * 5) + 3;
+    y += (descLines.length * LINE_HEIGHT) + 3;
     doc.setTextColor(2, 6, 23);
     exp.outcomes.forEach(outcome => {
       const outcomeLines = doc.splitTextToSize(`• ${outcome}`, contentWidth - 5);
-      checkPageBreak(outcomeLines.length * 5);
+      checkPageBreak(outcomeLines.length * LINE_HEIGHT);
       doc.text(outcomeLines, margin + 5, y);
-      y += (outcomeLines.length * 5);
+      y += (outcomeLines.length * LINE_HEIGHT);
     });
     y += 8;
   });
@@ -90,14 +91,17 @@ export const generateResumePDF = () => {
     doc.setFontSize(9);
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(56, 189, 248);
+    // Tech Stack Wrapping
     const stackText = `Tech Stack: ${project.stack.join(', ')}`;
-    doc.text(stackText, margin, y);
-    y += 5;
+    const stackLines = doc.splitTextToSize(stackText, contentWidth);
+    doc.text(stackLines, margin, y);
+    y += (stackLines.length * LINE_HEIGHT);
+    // Impact Wrapping
     doc.setTextColor(2, 6, 23);
     const impactText = `Impact: ${project.impact}`;
     const impactLines = doc.splitTextToSize(impactText, contentWidth);
     doc.text(impactLines, margin, y);
-    y += (impactLines.length * 5) + 6;
+    y += (impactLines.length * LINE_HEIGHT) + 6;
   });
   // Technical Skills
   checkPageBreak(35);
@@ -115,7 +119,7 @@ export const generateResumePDF = () => {
     const skillList = skills.join(', ');
     const skillLines = doc.splitTextToSize(skillList, contentWidth - 45);
     doc.text(skillLines, margin + 45, y);
-    y += Math.max(7, (skillLines.length * 5) + 2);
+    y += Math.max(7, (skillLines.length * LINE_HEIGHT) + 2);
   });
   // Education
   y += 8;

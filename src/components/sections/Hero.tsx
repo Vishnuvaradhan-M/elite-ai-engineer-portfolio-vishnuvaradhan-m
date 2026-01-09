@@ -11,10 +11,10 @@ export function Hero() {
   };
   return (
     <div className="min-h-screen flex flex-col justify-center relative overflow-hidden">
-      {/* Enhanced Decorative Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-5xl -z-10 opacity-30 blur-[140px] pointer-events-none">
-        <div className="absolute top-0 left-10 w-72 h-72 bg-primary/40 rounded-full animate-pulse" />
-        <div className="absolute bottom-0 right-10 w-96 h-96 bg-blue-600/30 rounded-full" />
+      {/* Enhanced Decorative Background Glow - Decentralized for better coverage */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-6xl -z-10 opacity-30 blur-[150px] pointer-events-none">
+        <div className="absolute top-1/4 left-0 w-80 h-80 bg-primary/40 rounded-full animate-pulse" />
+        <div className="absolute bottom-1/4 right-0 w-[400px] h-[400px] bg-blue-600/30 rounded-full" />
       </div>
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -23,7 +23,7 @@ export function Hero() {
         className="z-10"
       >
         <p className="text-primary font-mono mb-4 text-sm md:text-base font-medium tracking-widest">Hi, my name is</p>
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-foreground mb-4 tracking-tighter leading-[1.1]">
+        <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-7xl xl:text-8xl font-bold text-foreground mb-4 tracking-tighter leading-[1.1]">
           {PROFILE.name}.
         </h1>
         <h2 className="text-2xl sm:text-4xl md:text-5xl font-semibold text-muted-foreground/80 mb-6 leading-tight">
@@ -38,9 +38,9 @@ export function Hero() {
           <span className="text-primary font-mono text-sm ml-1 px-1 bg-primary/5 rounded">FastAPI & MongoDB</span>.
         </p>
         <div className="flex flex-wrap gap-5">
-          <Button 
-            asChild 
-            size="lg" 
+          <Button
+            asChild
+            size="lg"
             className="h-14 px-8 text-base md:text-lg font-semibold shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
           >
             <ScrollLink to="projects" smooth={true} duration={500} offset={-80}>

@@ -35,7 +35,7 @@ export const PROFILE = {
     {
       title: "Few-Shot Text Classification",
       problem: "Benchmark low-resource NLP fine-tuning.",
-      approach: "Compared LoRA, Prompt Tuning, and Hybrid PEFT on BERT/RoBERTa across AGNews/SST-2/TREC (8-64 shots).",
+      approach: "Benchmarked LoRA, Prompt Tuning, and Hybrid PEFT on BERT/RoBERTa across AGNews/SST-2/TREC (8-64 shots).",
       stack: ["Python", "PEFT", "BERT", "RoBERTa", "LoRA", "Prompt Tuning"],
       impact: "Analyzed accuracy vs efficiency trade-offs for low-resource environments.",
       github: "https://github.com/Vishnuvaradhan-M",
@@ -64,7 +64,7 @@ export const PROFILE = {
       problem: "Strategic insights on performance factors for Champions Trophy.",
       approach: "Statistical analysis and visualization of spin vs pace across phases/venues.",
       stack: ["NumPy", "Pandas", "Matplotlib", "Seaborn"],
-      impact: "Identified data-backed match strategies for specific ground conditions.",
+      impact: "Strategic insights for match-specific ground conditions and performance factors.",
       github: "https://github.com/Vishnuvaradhan-M",
       demo: ""
     }
