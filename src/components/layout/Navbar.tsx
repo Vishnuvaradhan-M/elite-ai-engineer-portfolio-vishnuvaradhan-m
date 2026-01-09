@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { label: 'Experience', href: 'experience' },
   { label: 'Projects', href: 'projects' },
   { label: 'Skills', href: 'skills' },
+  { label: 'Education', href: 'education' },
   { label: 'Contact', href: 'contact' },
 ];
 export function Navbar() {
@@ -27,7 +28,7 @@ export function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-  const NavItems = ({ className, onClick }: { className?: string, onClick?: () => void }) => (
+  const NavItems = ({ className, isMobile, onClick }: { className?: string, isMobile?: boolean, onClick?: () => void }) => (
     <div className={cn("flex", className)}>
       {NAV_LINKS.map((link) => (
         <Link
@@ -37,8 +38,11 @@ export function Navbar() {
           duration={500}
           offset={-80}
           spy={true}
-          activeClass="text-primary"
-          className="text-xs md:text-sm font-medium text-muted-foreground hover:text-primary transition-all duration-200 cursor-pointer tracking-wide hover:tracking-normal"
+          activeClass="text-primary font-bold"
+          className={cn(
+            "font-medium text-muted-foreground hover:text-primary transition-all duration-200 cursor-pointer tracking-wide",
+            isMobile ? "text-sm" : "text-xs md:text-sm"
+          )}
           onClick={onClick}
         >
           {link.label}
@@ -50,7 +54,7 @@ export function Navbar() {
     <nav className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
       isScrolled
-        ? "bg-background/80 backdrop-blur-md border-border/40 py-3"
+        ? "bg-background/80 backdrop-blur-md border-border/40 py-3 shadow-sm"
         : "bg-transparent border-transparent py-5"
     )}>
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
@@ -82,6 +86,7 @@ export function Navbar() {
                   <SheetTitle className="text-lg font-semibold tracking-tight text-primary">Navigation</SheetTitle>
                 </SheetHeader>
                 <NavItems
+                  isMobile
                   className="flex-col space-y-6"
                   onClick={() => setIsOpen(false)}
                 />

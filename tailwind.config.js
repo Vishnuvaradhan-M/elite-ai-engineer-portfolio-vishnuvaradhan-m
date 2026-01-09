@@ -36,6 +36,10 @@ export default {
           900: '#0f172a',
           800: '#1e293b',
         },
+        coral: {
+          500: '#ff7f50',
+          400: '#ff9a76',
+        },
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			muted: {
