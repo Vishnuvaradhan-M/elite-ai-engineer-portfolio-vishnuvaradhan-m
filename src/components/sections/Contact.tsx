@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -8,15 +8,15 @@ import { PROFILE } from '@/data/profile';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { 
-  Form, 
-  FormControl, 
-  FormField, 
-  FormItem, 
-  FormLabel, 
-  FormMessage 
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage
 } from '@/components/ui/form';
-import { Mail, Github, Linkedin, FileText, Loader2, Send } from 'lucide-react';
+import { Github, Linkedin, FileText, Loader2, Send } from 'lucide-react';
 import { generateResumePDF } from '@/lib/resume-generator';
 import { toast } from 'sonner';
 const contactFormSchema = z.object({
@@ -35,7 +35,7 @@ export function Contact() {
       message: "",
     },
   });
-  async function onSubmit(data: ContactFormValues) {
+  const onSubmit = useCallback(async (data: ContactFormValues) => {
     setIsSubmitting(true);
     try {
       const response = await fetch('/api/contact', {
@@ -66,7 +66,7 @@ export function Contact() {
     } finally {
       setIsSubmitting(false);
     }
-  }
+  }, [form]);
   return (
     <SectionContainer id="contact" className="pb-20">
       <SectionHeading title="Get In Touch" number="06." />
@@ -74,7 +74,7 @@ export function Contact() {
         <div className="text-center space-y-4">
           <h2 className="text-3xl md:text-4xl font-bold leading-tight text-foreground">Let's Collaborate.</h2>
           <p className="text-base md:text-lg leading-relaxed text-muted-foreground">
-            I'm currently looking for new opportunities in Data Science and AI Engineering. 
+            I'm currently looking for new opportunities in Data Science and AI Engineering.
             Whether you have a query or just want to connect, feel free to reach out!
           </p>
         </div>
@@ -89,10 +89,10 @@ export function Contact() {
                     <FormItem>
                       <FormLabel className="text-xs font-mono uppercase tracking-widest text-primary/80">Name</FormLabel>
                       <FormControl>
-                        <Input 
-                          placeholder="Your Name" 
-                          className="bg-navy-950/50 border-border/40 focus:border-primary/50" 
-                          {...field} 
+                        <Input
+                          placeholder="Your Name"
+                          className="bg-navy-950/50 border-border/40 focus:border-primary/50"
+                          {...field}
                         />
                       </FormControl>
                       <FormMessage className="text-xs" />
@@ -106,10 +106,10 @@ export function Contact() {
                     <FormItem>
                       <FormLabel className="text-xs font-mono uppercase tracking-widest text-primary/80">Email</FormLabel>
                       <FormControl>
-                        <Input 
-                          placeholder="your.email@example.com" 
-                          className="bg-navy-950/50 border-border/40 focus:border-primary/50" 
-                          {...field} 
+                        <Input
+                          placeholder="your.email@example.com"
+                          className="bg-navy-950/50 border-border/40 focus:border-primary/50"
+                          {...field}
                         />
                       </FormControl>
                       <FormMessage className="text-xs" />
@@ -124,18 +124,18 @@ export function Contact() {
                   <FormItem>
                     <FormLabel className="text-xs font-mono uppercase tracking-widest text-primary/80">Message</FormLabel>
                     <FormControl>
-                      <Textarea 
-                        placeholder="Tell me about your project or just say hi..." 
-                        className="min-h-[150px] bg-navy-950/50 border-border/40 focus:border-primary/50 resize-none" 
-                        {...field} 
+                      <Textarea
+                        placeholder="Tell me about your project or just say hi..."
+                        className="min-h-[150px] bg-navy-950/50 border-border/40 focus:border-primary/50 resize-none"
+                        {...field}
                       />
                     </FormControl>
                     <FormMessage className="text-xs" />
                   </FormItem>
                 )}
               />
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
                 className="w-full h-12 font-bold text-base shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all"
                 disabled={isSubmitting}
               >
@@ -175,9 +175,11 @@ export function Contact() {
           </div>
           <div className="pt-8 text-sm font-mono space-y-2 text-muted-foreground/60">
             <p>{PROFILE.location}</p>
-            <a href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`} className="block hover:text-primary transition-colors">
-              {PROFILE.phone}
-            </a>
+            {PROFILE.phone && (
+              <a href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`} className="block hover:text-primary transition-colors">
+                {PROFILE.phone}
+              </a>
+            )}
             <p className="mt-2">{PROFILE.email}</p>
           </div>
         </div>
