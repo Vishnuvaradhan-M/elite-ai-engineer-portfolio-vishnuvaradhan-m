@@ -31,7 +31,7 @@ export function Contact() {
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
       name: "",
-      email: PROFILE.email, // Pre-filled per requirement
+      email: "",
       message: "",
     },
   });
@@ -47,12 +47,10 @@ export function Contact() {
       });
       const result = await response.json();
       if (response.ok && result.success) {
-        toast.success("Message sent successfully!", {
-          description: "I'll get back to you as soon as possible.",
-        });
+        toast.success("Got it! I'll reply soon via email.");
         form.reset({
           name: "",
-          email: PROFILE.email,
+          email: "",
           message: "",
         });
       } else {
