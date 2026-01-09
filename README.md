@@ -1,6 +1,6 @@
 # Cloudflare React + Workers Starter Template
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Vishnuvaradhan-M/elite-ai-engineer-portfolio-vishnuvaradhan-m)
 
 A production-ready full-stack starter template for Cloudflare Workers and Pages. Features a modern React frontend with shadcn/ui components, Tailwind CSS, and a Hono-powered Worker backend. Perfect for building performant, edge-deployed web applications.
 
@@ -83,7 +83,7 @@ Requires Wrangler auth: `npx wrangler login`.
 
 For custom domains or advanced config, edit `wrangler.jsonc`.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Vishnuvaradhan-M/elite-ai-engineer-portfolio-vishnuvaradhan-m)
 
 ## 🤝 Contributing
 
