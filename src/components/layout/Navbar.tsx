@@ -41,7 +41,7 @@ export function Navbar() {
           activeClass="text-primary font-bold"
           className={cn(
             "font-medium text-muted-foreground hover:text-primary transition-all duration-200 cursor-pointer tracking-wide",
-            isMobile ? "text-base" : "text-xs md:text-sm"
+            isMobile ? "text-base" : "text-sm"
           )}
           onClick={onClick}
         >
@@ -57,14 +57,14 @@ export function Navbar() {
         ? "bg-background/80 backdrop-blur-md border-border/40 py-3 shadow-sm"
         : "bg-transparent border-transparent py-5"
     )}>
-      <div className="max-w-5xl mx-auto px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           <div className="flex-shrink-0">
             <Link
               to="hero"
               smooth={true}
               duration={500}
-              className="text-xl md:text-2xl font-black text-primary tracking-tighter cursor-pointer"
+              className="text-2xl font-black text-primary tracking-tighter cursor-pointer"
             >
               V<span className="text-foreground">M.</span>
             </Link>
