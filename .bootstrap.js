@@ -79,7 +79,7 @@ function updateWranglerJsonc() {
 function runSetupCommands() {
     const commands = [
     "bun add react-scroll@^1.9.0",
-    "bun add jspdf react-scroll",
+    "bun add jspdf",
     "bun add react-scroll"
 ];
     
