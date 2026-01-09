@@ -4,7 +4,7 @@ export const PROFILE = {
   email: "vishnuvaradhan700@gmail.com",
   phone: "+91 8667661977",
   location: "Coimbatore, India",
-  summary: "Data Science and AI Engineer with hands-on experience building production-ready backend and AI systems at HELYXON Healthcare Solutions. Strong in Python, ML, DL, RAG pipelines, Computer Vision, FastAPI, MongoDB, and LLM-driven retrieval systems with focus on reliability, performance, and real-world deployment.",
+  summary: "Data Science and AI Engineer with hands-on experience building production-ready backend and AI systems at HELYXON Healthcare Solutions. Strong in Python, Machine Learning, Deep Learning, RAG pipelines, Computer Vision, FastAPI, MongoDB, and LLM-driven retrieval systems with a focus on reliability, performance, and real-world deployment.",
   socials: {
     github: "https://github.com/Vishnuvaradhan-M",
     linkedin: "https://www.linkedin.com/in/vishnuvaradhan-m-241986301/",
@@ -13,7 +13,7 @@ export const PROFILE = {
     {
       company: "HELYXON Healthcare Solutions (Remote)",
       role: "Data Science Intern",
-      period: "Sep 2025 – Present",
+      period: "Sep 2024 – Present",
       description: "Contributing to the development of internal AI-driven platforms with a focus on document-grounded question answering using Retrieval-Augmented Generation (RAG).",
       outcomes: [
         "Designed and implemented backend modules using FastAPI and MongoDB, including ticket creation workflows and round-robin agent assignment with atomic updates.",
@@ -85,13 +85,13 @@ export const PROFILE = {
       school: "SSM Matriculation School",
       degree: "Higher Secondary (Computer Science)",
       period: "Jun 2021 – Mar 2022 (93.2%)",
-      location: ""
+      location: "Namakkal"
     },
     {
       school: "SSVM Secondary School",
       degree: "Secondary Education",
       period: "Jun 2019 – Jun 2020 (79.8%)",
-      location: ""
+      location: "Mettupalayam"
     }
   ]
 };

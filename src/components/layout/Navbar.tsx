@@ -41,7 +41,7 @@ export function Navbar() {
           activeClass="text-primary font-bold"
           className={cn(
             "font-medium text-muted-foreground hover:text-primary transition-all duration-200 cursor-pointer tracking-wide",
-            isMobile ? "text-sm" : "text-xs md:text-sm"
+            isMobile ? "text-base" : "text-xs md:text-sm"
           )}
           onClick={onClick}
         >
@@ -64,7 +64,7 @@ export function Navbar() {
               to="hero"
               smooth={true}
               duration={500}
-              className="text-xl md:text-2xl font-bold text-primary tracking-tighter cursor-pointer"
+              className="text-xl md:text-2xl font-black text-primary tracking-tighter cursor-pointer"
             >
               V<span className="text-foreground">M.</span>
             </Link>
@@ -81,9 +81,9 @@ export function Navbar() {
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="bg-navy-950 border-border/20 w-[250px]">
+              <SheetContent side="right" className="bg-navy-950 border-border/20 w-[280px]">
                 <SheetHeader className="text-left mb-8">
-                  <SheetTitle className="text-lg font-semibold tracking-tight text-primary">Navigation</SheetTitle>
+                  <SheetTitle className="text-xl font-bold tracking-tight text-primary">Menu</SheetTitle>
                 </SheetHeader>
                 <NavItems
                   isMobile
